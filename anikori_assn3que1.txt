@@ -1,0 +1,86 @@
+
+SELECT * FROM AIRPORT;
+SELECT * FROM FLIGHT;
+SELECT * FROM FLIGHT_LEG;
+SELECT * FROM LEG_INSTANCE;
+SELECT * FROM FARE;
+SELECT * FROM SEAT_RESERVATION; 
+mysql> SOURCE C:/Users/LENOVO/OneDrive/Documents/assignment/anikori_assn3que1.txt
++--------------+---------------------+-------------+-------+
+| Airport_Code | Name                | City        | State |
++--------------+---------------------+-------------+-------+
+| YQG          | Windsor Airport     | Windsor     | ON    |
+| YQT          | Thunder Bay Airport | Thunder Bay | ON    |
+| YTZ          | Island Airport      | Toronto     | ON    |
+| YYC          | Calgary Airport     | Calgary     | AB    |
+| YYZ          | Pearson Airport     | Toronto     | ON    |
++--------------+---------------------+-------------+-------+
+5 rows in set (0.08 sec)
+
++---------------+----------------+----------+
+| Flight_number | Airline        | Weekdays |
++---------------+----------------+----------+
+| AC275         | Air Canada     |        2 |
+| AC300         | Air Canada     |        3 |
+| AC320         | Air Canada     |        2 |
+| PA233         | Porter Airline |        5 |
+| PA280         | Porter Airline |        4 |
+| WJ250         | WestJet        |        3 |
+| WJ261         | WestJet        |        4 |
++---------------+----------------+----------+
+7 rows in set (0.00 sec)
+
++---------------+------------+------------------------+--------------------------+----------------------+------------------------+
+| Flight_number | Leg_number | Departure_airport_code | Scheduled_departure_time | Arrival_airport_code | Scheduled_arrival_time |
++---------------+------------+------------------------+--------------------------+----------------------+------------------------+
+| AC275         |          1 | YQT                    | 10:00:00                 | YYZ                  | 11:00:00               |
+| AC275         |          2 | YYZ                    | 13:00:00                 | YQG                  | 14:00:00               |
+| PA233         |          1 | YQG                    | 16:00:00                 | YYZ                  | 17:00:00               |
+| PA280         |          1 | YYZ                    | 11:00:00                 | YQG                  | 12:00:00               |
+| WJ250         |          1 | YQG                    | 08:00:00                 | YYZ                  | 09:00:00               |
+| WJ250         |          2 | YYZ                    | 12:00:00                 | YYC                  | 17:00:00               |
++---------------+------------+------------------------+--------------------------+----------------------+------------------------+
+6 rows in set (0.00 sec)
+
++---------------+------------+------------+---------------------+-------------+------------------------+----------------+----------------------+--------------+
+| Flight_number | Leg_number | FDate      | Num_available_seats | Airplane_id | Departure_airport_code | Departure_time | Arrival_airport_code | Arrival_time |
++---------------+------------+------------+---------------------+-------------+------------------------+----------------+----------------------+--------------+
+| AC275         |          1 | 2017-01-10 |                  60 | Airbus_200  | YQT                    | 10:00:00       | YYZ                  | 11:00:00     |
+| AC275         |          2 | 2017-01-10 |                  60 | Airbus_200  | YYZ                    | 13:00:00       | YQG                  | 14:00:00     |
+| PA233         |          1 | 2017-01-30 |                 120 | Boeing_737  | YQG                    | 16:00:00       | YYZ                  | 17:00:00     |
+| PA280         |          1 | 2017-01-20 |                 120 | Boeing_737  | YYZ                    | 11:00:00       | YQG                  | 12:00:00     |
+| WJ250         |          1 | 2017-01-15 |                 200 | Boeing_777  | YQG                    | 08:00:00       | YYZ                  | 08:50:00     |
+| WJ250         |          2 | 2017-01-15 |                 200 | Boeing_777  | YYZ                    | 12:30:00       | YYC                  | 16:50:00     |
++---------------+------------+------------+---------------------+-------------+------------------------+----------------+----------------------+--------------+
+6 rows in set (0.00 sec)
+
++---------------+-----------+--------+----------------+
+| Flight_number | Fare_code | Amount | Restrictions   |
++---------------+-----------+--------+----------------+
+| AC275         | F1        | 275.00 | Non-refundable |
+| AC275         | F2        | 300.00 | Non-refundable |
+| PA233         | F3        | 150.00 | None           |
+| PA280         | F3        | 150.00 | None           |
+| WJ250         | F1        | 250.00 | None           |
+| WJ250         | F2        | 350.00 | None           |
++---------------+-----------+--------+----------------+
+6 rows in set (0.00 sec)
+
++---------------+------------+------------+-------------+---------------+----------------+
+| Flight_number | Leg_number | FDate      | Seat_number | Customer_name | Customer_phone |
++---------------+------------+------------+-------------+---------------+----------------+
+| AC275         |          1 | 2017-01-10 | 5C          | Mark Black    | 226-212-5341   |
+| AC275         |          2 | 2017-01-10 | 14B         | Mark Black    | 226-212-5341   |
+| PA233         |          1 | 2017-01-30 | 5A          | Peter Opo     | 519-444-1234   |
+| PA280         |          1 | 2017-01-20 | 16D         | Chris Natta   | 226-123-55553  |
+| WJ250         |          1 | 2017-01-15 | 20A         | Mariane Mooer | 519-253-3000   |
+| WJ250         |          1 | 2017-01-15 | 6A          | Tony Appa     | 226-253-4000   |
+| WJ250         |          1 | 2017-01-15 | 6B          | Karen Appa    | 226-253-4000   |
+| WJ250         |          2 | 2017-01-15 | 13D         | Mariane Mooer | 519-253-3000   |
+| WJ250         |          2 | 2017-01-15 | 7C          | Karen Appa    | 226-253-4000   |
+| WJ250         |          2 | 2017-01-15 | 7D          | Tony Appa     | 226-253-4000   |
++---------------+------------+------------+-------------+---------------+----------------+
+10 rows in set (0.00 sec)
+
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'mysql> SOURCE C:/Users/LENOVO/OneDrive/Documents/assignment/anikori_assn3que1.tx' at line 1
+mysql> tee C:/Users/LENOVO/OneDrive/Documents/assignment/anikori_assn3que2.txt

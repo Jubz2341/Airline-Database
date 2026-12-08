@@ -1,0 +1,88 @@
+mysql> use airline;
+Database changed
+mysql> SELECT DISTINCT SEAT_RESERVATION.Customer_name, SEAT_RESERVATION.Flight_number
+    -> FROM SEAT_RESERVATION
+    -> JOIN LEG_INSTANCE
+    -> ON SEAT_RESERVATION.Flight_number = LEG_INSTANCE.Flight_number
+    -> AND SEAT_RESERVATION.Leg_number = LEG_INSTANCE.Leg_number
+    -> WHERE LEG_INSTANCE.Departure_airport_code = 'YQG';
++---------------+---------------+
+| Customer_name | Flight_number |
++---------------+---------------+
+| Peter Opo     | PA233         |
+| Mariane Mooer | WJ250         |
+| Tony Appa     | WJ250         |
+| Karen Appa    | WJ250         |
++---------------+---------------+
+4 rows in set (0.06 sec)
+
+FROM FLIGHT_LEG
+GROUP BY FLIGHT_LEG.Flight_number
+HAVING COUNT(*)>1' at line 1
+mysql> SELECT FLIGHT.Flight_number, COUNT(*) AS Leg_Count
+    -> FROM FLIGHT_LEG
+    -> GROUP BY FLIGHT_LEG.Flight_number
+    -> HAVING COUNT(*) > 1;
+ERROR 1054 (42S22): Unknown column 'FLIGHT.Flight_number' in 'field list'
+mysql> SELECT FLIGHT_LEG.Flight_number, COUNT(*) AS Leg_Count
+    -> FROM FLIGHT_LEG
+    -> GROUP BY FLIGHT_LEG.Flight_number
+    -> HAVING COUNT(*) > 1;
++---------------+-----------+
+| Flight_number | Leg_Count |
++---------------+-----------+
+| AC275         |         2 |
+| WJ250         |         2 |
++---------------+-----------+
+2 rows in set (0.04 sec)
+
+mysql> SELECT FLIGHT.Flight_number, FLIGHT.Airline, LEG_INSTANCE.FDate, COUNT(SEAT_RESERVATION.Customer_name) AS Customer_Count
+    -> FROM FLIGHT
+    -> JOIN LEG_INSTANCE
+    -> ON FLIGHT.Flight_number = LEG_INSTANCE.Flight_number
+    -> LEFT JOIN SEAT_RESERVATION
+    -> ON LEG_INSTANCE.Flight_number = SEAT_RESERVATION.Flight_number
+    -> AND LEG_INSTANCE.FDate = SEAT_RESERVATION.FDate
+    -> GROUP BY FLIGHT.Flight_number, FLIGHT.Airline, LEG_INSTANCE.FDate;
++---------------+----------------+------------+----------------+
+| Flight_number | Airline        | FDate      | Customer_Count |
++---------------+----------------+------------+----------------+
+| PA233         | Porter Airline | 2017-01-30 |              1 |
+| WJ250         | WestJet        | 2017-01-15 |             12 |
+| AC275         | Air Canada     | 2017-01-10 |              4 |
+| PA280         | Porter Airline | 2017-01-20 |              1 |
++---------------+----------------+------------+----------------+
+4 rows in set (0.63 sec)
+
+mysql> SELECT SEAT_RESERVATION.Customer_name, SEAT_RESERVATION.Seat_number, SEAT_RESERVATION.Flight_number
+    -> FROM SEAT_RESERVATION
+    -> JOIN FLIGHT
+    -> ON SEAT_RESERVATION.Flight_number = FLIGHT.Flight_number
+    -> WHERE FLIGHT.Airline = 'Air Canada';
++---------------+-------------+---------------+
+| Customer_name | Seat_number | Flight_number |
++---------------+-------------+---------------+
+| Mark Black    | 5C          | AC275         |
+| Mark Black    | 14B         | AC275         |
++---------------+-------------+---------------+
+2 rows in set (0.01 sec)
+
+
+mysql> SELECT DISTINCT SEAT_RESERVATION.Customer_name, SEAT_RESERVATION.Flight_number, LEG_INSTANCE.Departure_airport_code, LEG_INSTANCE.Arrival_airport_code
+    -> FROM SEAT_RESERVATION 
+    -> JOIN LEG_INSTANCE 
+    -> ON SEAT_RESERVATION.Flight_number = LEG_INSTANCE.Flight_number AND SEAT_RESERVATION.Leg_number = LEG_INSTANCE.Leg_number
+    -> WHERE NOT EXISTS (
+    ->     SELECT 1
+    ->     FROM FLIGHT_LEG
+    ->     WHERE FLIGHT_LEG.Flight_number = SEAT_RESERVATION.Flight_number AND FLIGHT_LEG.Leg_number > 1
+    -> );
++---------------+---------------+------------------------+----------------------+
+| Customer_name | Flight_number | Departure_airport_code | Arrival_airport_code |
++---------------+---------------+------------------------+----------------------+
+| Peter Opo     | PA233         | YQG                    | YYZ                  |
+| Chris Natta   | PA280         | YYZ                    | YQG                  |
++---------------+---------------+------------------------+----------------------+
+2 rows in set (0.11 sec)
+
+

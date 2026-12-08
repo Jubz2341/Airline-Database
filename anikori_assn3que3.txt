@@ -1,0 +1,62 @@
+mysql> INSERT INTO AIRPORT (Airport_code, Name, City, State)
+    -> VALUES ('YTT', 'Tintin Airport', 'Tintin', 'ON');
+Query OK, 1 row affected (0.17 sec)
+
+mysql> UPDATE SEAT_RESERVATION
+    -> SET Customer_phone = '519-253-4001'
+    -> WHERE Customer_name = 'Tony Appa';
+Query OK, 2 rows affected (0.07 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> INSERT INTO FLIGHT (Flight_number, Airline, Weekdays)
+    -> VALUES ('AC331', 'Air Canada', 2);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> DELETE FROM SEAT_RESERVATION
+    -> WHERE Customer_name = 'Mariane Mooer';
+Query OK, 2 rows affected (0.02 sec)
+
+mysql> SELECT * FROM AIRPORT;
++--------------+---------------------+-------------+-------+
+| Airport_Code | Name                | City        | State |
++--------------+---------------------+-------------+-------+
+| YQG          | Windsor Airport     | Windsor     | ON    |
+| YQT          | Thunder Bay Airport | Thunder Bay | ON    |
+| YTT          | Tintin Airport      | Tintin      | ON    |
+| YTZ          | Island Airport      | Toronto     | ON    |
+| YYC          | Calgary Airport     | Calgary     | AB    |
+| YYZ          | Pearson Airport     | Toronto     | ON    |
++--------------+---------------------+-------------+-------+
+6 rows in set (0.14 sec)
+
+mysql> SELECT * FROM SEAT_RESERVATION;
++---------------+------------+------------+-------------+---------------+----------------+
+| Flight_number | Leg_number | FDate      | Seat_number | Customer_name | Customer_phone |
++---------------+------------+------------+-------------+---------------+----------------+
+| AC275         |          1 | 2017-01-10 | 5C          | Mark Black    | 226-212-5341   |
+| AC275         |          2 | 2017-01-10 | 14B         | Mark Black    | 226-212-5341   |
+| PA233         |          1 | 2017-01-30 | 5A          | Peter Opo     | 519-444-1234   |
+| PA280         |          1 | 2017-01-20 | 16D         | Chris Natta   | 226-123-55553  |
+| WJ250         |          1 | 2017-01-15 | 6A          | Tony Appa     | 519-253-4001   |
+| WJ250         |          1 | 2017-01-15 | 6B          | Karen Appa    | 226-253-4000   |
+| WJ250         |          2 | 2017-01-15 | 7C          | Karen Appa    | 226-253-4000   |
+| WJ250         |          2 | 2017-01-15 | 7D          | Tony Appa     | 519-253-4001   |
++---------------+------------+------------+-------------+---------------+----------------+
+8 rows in set (0.03 sec)
+
+mysql> SELECT * FROM FLIGHT;
++---------------+----------------+----------+
+| Flight_number | Airline        | Weekdays |
++---------------+----------------+----------+
+| AC275         | Air Canada     |        2 |
+| AC300         | Air Canada     |        3 |
+| AC320         | Air Canada     |        2 |
+| AC331         | Air Canada     |        2 |
+| PA233         | Porter Airline |        5 |
+| PA280         | Porter Airline |        4 |
+| WJ250         | WestJet        |        3 |
+| WJ261         | WestJet        |        4 |
++---------------+----------------+----------+
+8 rows in set (0.01 sec)
+
+

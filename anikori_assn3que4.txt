@@ -1,0 +1,33 @@
+mysql> SELECT DISTINCT SEAT_RESERVATION.Customer_name, SEAT_RESERVATION.Flight_number
+    -> FROM SEAT_RESERVATION WHERE NOT EXISTS (
+    -> SELECT 1 FROM FLIGHT_LEG
+    -> WHERE FLIGHT_LEG.Flight_number = SEAT_RESERVATION.Flight_number
+    -> AND FLIGHT_LEG.Leg_number NOT IN (1, 2) )
+    -> AND EXISTS ( SELECT 1
+    -> FROM FLIGHT_LEG WHERE FLIGHT_LEG.Flight_number =
+    -> SEAT_RESERVATION.Flight_number AND FLIGHT_LEG.Leg_number = 2
+    -> );
++---------------+---------------+
+| Customer_name | Flight_number |
++---------------+---------------+
+| Mark Black    | AC275         |
+| Tony Appa     | WJ250         |
+| Karen Appa    | WJ250         |
++---------------+---------------+
+3 rows in set (0.19 sec)
+
+mysql> SELECT DISTINCT SEAT_RESERVATION.Customer_name, SEAT_RESERVATION.Flight_number
+    -> FROM SEAT_RESERVATION WHERE NOT EXISTS (
+    -> SELECT 1
+    -> FROM FLIGHT_LEG
+    -> WHERE FLIGHT_LEG.Flight_number = SEAT_RESERVATION.Flight_number AND FLIGHT_LEG.Leg_number = 2
+    -> );
++---------------+---------------+
+| Customer_name | Flight_number |
++---------------+---------------+
+| Peter Opo     | PA233         |
+| Chris Natta   | PA280         |
++---------------+---------------+
+2 rows in set (0.08 sec)
+
+mysql> notee;
