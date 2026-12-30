@@ -1,4 +1,4 @@
-use airline;
+USE Airline;
 INSERT INTO AIRPORT (Airport_Code, Name, City, State) VALUES ('YYZ', 'Pearson Airport', 'Toronto', 'ON');
 INSERT INTO AIRPORT VALUES ('YTZ', 'Island Airport', 'Toronto', 'ON');
 INSERT INTO AIRPORT VALUES ('YQT', 'Thunder Bay Airport', 'Thunder Bay', 'ON');
