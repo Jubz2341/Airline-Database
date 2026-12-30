@@ -1,6 +1,6 @@
 # Airline Reservation Database
 
-An Oracle SQL coursework project that models an airline reservation database and demonstrates how relational data can be created, populated, queried and updated.
+A MySQL coursework project that models an airline reservation database and demonstrates how relational data can be created, populated, queried and updated.
 
 ## Features
 
@@ -20,11 +20,11 @@ An Oracle SQL coursework project that models an airline reservation database and
 
 ## Getting started
 
-Use Oracle SQL and SQL*Plus in a disposable project schema. Review the scripts before running them, then create the schema and load the sample data.
+Use MySQL in a disposable project database. The original assignment transcripts were generated with the MySQL client. The schema script creates the Airline database if it does not exist. Run the following from your terminal with a MySQL account that has permission to create the database:
 
-```sql
-@anikori_airlineschema.sql
-@anikori_airlinedata.sql
+```bash
+mysql -u your_user -p < anikori_airlineschema.sql
+mysql -u your_user -p < anikori_airlinedata.sql
 ```
 
 The drop-table script is for cleanup only; do not run it against a production database.
@@ -32,3 +32,7 @@ The drop-table script is for cleanup only; do not run it against a production da
 ## Context
 
 COMP 3150, Assignment 3 (Winter 2025).
+
+## Verification
+
+Run `python3 smoke_test.py` for an isolated SQLite compatibility test of the schema, sample data, foreign keys and cleanup. A MySQL server is still needed for full dialect-specific testing.
