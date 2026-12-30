@@ -1,38 +1,78 @@
-# Airline Reservation Database
+CREATE DATABASE IF NOT EXISTS Airline;
+USE Airline;
+CREATE TABLE AIRPORT (
+Airport_Code VARCHAR(5) NOT NULL,
+    Name VARCHAR(50)	NOT NULL,
+    City VARCHAR(50),
+    State VARCHAR(2),
+   CONSTRAINT AIRPORTPK 
+   PRIMARY KEY(Airport_code)
+    );
 
-An MySQL coursework project that models an airline reservation database and demonstrates how relational data can be created, populated, queried and updated.
+CREATE TABLE FLIGHT (
+    Flight_number VARCHAR(10) NOT NULL,
+    Airline VARCHAR(50) NOT NULL,
+    Weekdays INT NOT NULL,
+    CONSTRAINT FLIGHTPK
+    PRIMARY KEY (Flight_number)
+);
 
-## Features
+CREATE TABLE FLIGHT_LEG (
+	Flight_number VARCHAR(10) NOT NULL,
+    Leg_number INT NOT NULL,
+    Departure_airport_code VARCHAR(10) NOT NULL,
+    Scheduled_departure_time TIME NOT NULL,
+    Arrival_airport_code VARCHAR(10) NOT NULL,
+    Scheduled_arrival_time TIME NOT NULL,
+    CONSTRAINT FLIGHT_LEGPK
+    PRIMARY KEY (Flight_number, Leg_number),
+    CONSTRAINT FLIGHT_LEG_FLIGHTFK
+    FOREIGN KEY (Flight_number) REFERENCES FLIGHT(Flight_number),
+	CONSTRAINT FLIGHT_LEG_DEPAIRPORTFK
+    FOREIGN KEY (Departure_airport_code) REFERENCES AIRPORT(Airport_Code),
+    CONSTRAINT FLIGHT_LEG_ARRAIRPORTFK
+    FOREIGN KEY (Arrival_airport_code) REFERENCES AIRPORT(Airport_Code)
+);
 
-- Relational schema creation and sample data insertion
-- Querying and updating records
-- Nested queries using EXISTS and NOT EXISTS
-- Relational algebra solutions and recorded query outputs
+CREATE TABLE LEG_INSTANCE (
+    Flight_number VARCHAR(10) NOT NULL,
+    Leg_number INT NOT NULL,
+    FDate DATE NOT NULL,
+    Num_available_seats INT NOT NULL,
+    Airplane_id VARCHAR(20) NOT NULL,
+    Departure_airport_code VARCHAR(10) NOT NULL,
+    Departure_time TIME NOT NULL,
+    Arrival_airport_code VARCHAR(10) NOT NULL,
+    Arrival_time TIME NOT NULL,
+	CONSTRAINT LEG_INSTANCEPK 
+    PRIMARY KEY (Flight_number, Leg_number, FDate),
+    CONSTRAINT LEG_INSTANCE_FLIGHT_LEGFK
+    FOREIGN KEY (Flight_number, Leg_number) REFERENCES FLIGHT_LEG(Flight_number, Leg_number),
+    CONSTRAINT LEG_INSTANCE_DEPAIRPORTFK
+    FOREIGN KEY (Departure_airport_code) REFERENCES AIRPORT(Airport_Code),
+    CONSTRAINT LEG_INSTANCE_ARRAIRPORTFK
+    FOREIGN KEY (Arrival_airport_code) REFERENCES AIRPORT(Airport_Code)
+);
 
-## Repository guide
-
-| File | Purpose |
-| --- | --- |
-| [anikori_airlineschema.sql](anikori_airlineschema.sql) | Creates the database schema. |
-| [anikori_airlinedata.sql](anikori_airlinedata.sql) | Inserts sample data. |
-| [anikori_airlinedroptable.sql](anikori_airlinedroptable.sql) | Removes project tables during cleanup. |
-| [Query 1](anikori_assn3que1.txt) · [Query 2](anikori_assn3que2.txt) · [Query 3](anikori_assn3que3.txt) · [Query 4](anikori_assn3que4.txt) | Assignment query solutions and outputs. |
-
-## Getting started
-
-Use MySQL in a disposable project database. The original assignment transcripts were generated with the MySQL client. The schema script creates the Airline database if it does not exist. Run the following from your terminal with a MySQL account that has permission to create the database:
-
-```bash
-mysql -u your_user -p < anikori_airlineschema.sql
-mysql -u your_user -p < anikori_airlinedata.sql
-```
-
-The drop-table script is for cleanup only; do not run it against a production database.
-
-## Context
-
-COMP 3150, Assignment 3 (Winter 2025).
-
-## Verification
-
-Run `python3 smoke_test.py` for an isolated SQLite compatibility test of the schema, sample data, foreign keys and cleanup. A MySQL server is still needed for full dialect-specific testing.
+CREATE TABLE FARE (
+    Flight_number VARCHAR(10) NOT NULL,
+    Fare_code VARCHAR(10) NOT NULL,
+    Amount DECIMAL(10, 2) NOT NULL,
+    Restrictions VARCHAR(100),
+    CONSTRAINT FAREPK
+    PRIMARY KEY (Flight_number, Fare_code),
+    CONSTRAINT FARE_FLIGHTFK
+    FOREIGN KEY (Flight_number) REFERENCES FLIGHT(Flight_number)
+);
+CREATE TABLE SEAT_RESERVATION (
+    Flight_number VARCHAR(10) NOT NULL,
+    Leg_number INT NOT NULL,
+    FDate DATE NOT NULL,
+    Seat_number VARCHAR(10) NOT NULL,
+    Customer_name VARCHAR(50) NOT NULL,
+    Customer_phone VARCHAR(15),
+	CONSTRAINT SEAT_RESERVATIONPK
+    PRIMARY KEY (Flight_number, Leg_number, FDate, Seat_number),
+    CONSTRAINT SEAT_RESERVATION_LEG_INSTANCEFK
+    FOREIGN KEY (Flight_number, Leg_number, FDate) REFERENCES LEG_INSTANCE(Flight_number, Leg_number, FDate)
+);
